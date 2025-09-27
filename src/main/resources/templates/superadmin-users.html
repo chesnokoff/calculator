@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Суперадмин</title>
+</head>
+<body>
+<h2 style="display:flex; justify-content:space-between; align-items:center;">
+    Пользователи
+    <form th:action="@{/logout}" method="post" style="margin:0;">
+        <button type="submit">Выйти</button>
+    </form>
+</h2>
+
+<table border="1">
+    <tr>
+        <th>Имя</th>
+        <th>Роль</th>
+        <th>Действие</th>
+    </tr>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.role}"></td>
+        <td>
+            <form th:action="@{/superadmin/make-admin}" method="post" style="display:inline">
+                <input type="hidden" name="userId" th:value="${user.id}"/>
+                <button type="submit" th:if="${user.role != 'ROLE_ADMIN' and user.username != #authentication.name}">
+                    Сделать админом
+                </button>
+            </form>
+
+            <form th:action="@{/superadmin/revoke-admin}" method="post" style="display:inline">
+                <input type="hidden" name="userId" th:value="${user.id}"/>
+                <button type="submit" th:if="${user.role == 'ROLE_ADMIN' and user.username != #authentication.name}">
+                    Убрать админку
+                </button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+
+</html>

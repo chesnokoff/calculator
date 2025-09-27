@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding:40px; background:#fafafa; }
+        .wrap { max-width:600px; margin:0 auto; background:white; padding:24px; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,0.06); }
+        input, select { padding:8px; margin:6px 0; width:100%; box-sizing:border-box; }
+        .row { display:flex; gap:8px; }
+        .row input { flex:1; }
+        .actions { margin-top:12px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Простой калькулятор</h2>
+        <div>
+            Пользователь: <b th:text="${#authentication.name}"></b>
+            (<span th:text="${#authentication.principal.authorities}"></span>)
+        </div>
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit">Выйти</button>
+        </form>
+    </div>
+
+    <div th:if="${error}" style="color:red;" th:text="${error}"></div>
+    <div th:if="${result}" style="color:green; font-weight:bold;">Результат: <span th:text="${result}"></span></div>
+
+    <form th:action="@{/calculator/calculate}" method="post">
+        <input type="number" name="a" placeholder="A" required step="any">
+        <input type="number" name="b" placeholder="B" required step="any">
+
+        <button type="submit" name="operation" value="add">+</button>
+        <button type="submit" name="operation" value="sub">-</button>
+
+        <!-- Кнопка только для админов -->
+        <button type="submit" name="operation" value="log"
+                th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+            log
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

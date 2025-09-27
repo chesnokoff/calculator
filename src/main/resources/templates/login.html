@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Login</title>
+</head>
+<body>
+<h2>Вход в систему</h2>
+
+<form th:action="@{/login}" method="post">
+    <input type="text" name="username" placeholder="Логин" required/><br/>
+    <input type="password" name="password" placeholder="Пароль" required/><br/>
+    <button type="submit">Войти</button>
+</form>
+
+<div th:if="${param.error}" style="color:red;">
+    Неверный логин или пароль.
+</div>
+<div th:if="${param.logout}" style="color:green;">
+    Вы успешно вышли из системы.
+</div>
+<div th:if="${param.locked}" style="color:red;">
+    Аккаунт заблокирован. Попробуйте позже.
+</div>
+
+<div th:if="${attemptsLeft != null}" style="color:orange;">
+    Осталось попыток: <span th:text="${attemptsLeft}"></span>
+</div>
+<div th:if="${timeoutMinutes != null}" style="color:red;">
+    Таймаут до следующей попытки: <span th:text="${timeoutMinutes}"></span> минут
+</div>
+
+<p>Для супер-админа: логин <b>superadmin</b>, пароль <b>superpassword</b></p>
+
+<hr/>
+
+<p>Нет аккаунта? <a th:href="@{/register}">Зарегистрироваться</a></p>
+
+</body>
+
+
+</html>
